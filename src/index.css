@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Highly Visible Scrolling Grid with Warm Tones */
+.animated-grid {
+  position: fixed;
+  width: 200vw;
+  height: 200vh;
+  top: -50%;
+  left: -50%;
+  background-image: 
+    linear-gradient(rgba(249, 115, 22, 0.15) 2px, transparent 2px), /* Warm Orange lines */
+    linear-gradient(90deg, rgba(59, 130, 246, 0.15) 2px, transparent 2px); /* Cool Blue lines */
+  background-size: 80px 80px;
+  transform: perspective(800px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+  animation: gridMove 8s linear infinite;
+  z-index: 0;
+  mask-image: linear-gradient(to top, transparent 10%, black 80%);
+  -webkit-mask-image: linear-gradient(to top, transparent 10%, black 80%);
+}
+
+@keyframes gridMove {
+  0% { transform: perspective(800px) rotateX(60deg) translateY(0) translateZ(-200px); }
+  100% { transform: perspective(800px) rotateX(60deg) translateY(80px) translateZ(-200px); }
+}
+
+/* Premium Heavy Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+}
